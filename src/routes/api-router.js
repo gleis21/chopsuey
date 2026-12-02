@@ -106,6 +106,21 @@ module.exports = (bookingSrv, itemsSrv, personSrv, invoiceSrv, timeslotsSrv) => 
       return authMiddleware(res.locals.customerUserName, res.locals.pin, true)(req, res, next);
     },
     asyncMiddleware(async (req, res) => {
+      // Höchstanzahl je Ausstattung = Feld "Anzahl" des Artikels (z. B. Stehtische: 6)
+      const articles = await itemsSrv.getEquipment();
+      const tooMany = (req.body.equipment || []).find(eq => {
+        const article = articles.find(a => a.id === eq.id);
+        const max = article ? Number(article.get('Anzahl')) : 0;
+        const n = Number(eq.count);
+        return !Number.isInteger(n) || n < 0 || (max > 0 && n > max);
+      });
+      if (tooMany) {
+        res.status(400).json({
+          res: null,
+          err: 'Ungültige Anzahl für Ausstattung ' + tooMany.id
+        });
+        return;
+      }
       const booking = {
         id: req.body.id,
         notes: req.body.notes,
