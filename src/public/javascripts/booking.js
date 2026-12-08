@@ -124,6 +124,7 @@ var I18N = {
     'stage.extra': 'Weitere Wünsche zur Bühne (optional)',
     'err.stageCount': 'Bitte geben Sie an, wie viele Bühnenelemente Sie brauchen (1 bis 9 oder „noch unklar“).',
     'err.stageHeight': 'Bitte geben Sie an, wie hoch die Bühne sein soll (25 cm, 40 cm oder „noch unklar“).',
+    'err.equipmentMax': '{name}: Wir haben höchstens {max} Stück. Bitte geben Sie eine Anzahl von 0 bis {max} an.',
     'ok.saved': 'Ihre Buchung wurde erfolgreich gespeichert! Bitte beachten Sie, dass die Reservierung erst durch Bestätigung des Vertrages fixiert wird. Ein Link zum Vertrag wird Ihnen per E-Mail übermittelt.'
   },
 
@@ -250,6 +251,7 @@ var I18N = {
     'stage.extra': 'Other requests for the stage (optional)',
     'err.stageCount': 'Please tell us how many stage platforms you need (1 to 9 or “not sure yet”).',
     'err.stageHeight': 'Please tell us how high the stage should be (25 cm, 40 cm or “not sure yet”).',
+    'err.equipmentMax': '{name}: we have at most {max}. Please enter a number from 0 to {max}.',
     'ok.saved': 'Your booking has been saved successfully! Please note that the reservation only becomes binding once you have confirmed the contract. We will send you a link to the contract by email.'
   },
 
@@ -376,6 +378,7 @@ var I18N = {
     'stage.extra': 'Otros deseos para el escenario (opcional)',
     'err.stageCount': 'Indique cuántos módulos de escenario necesita (de 1 a 9 o «aún no lo sé»).',
     'err.stageHeight': 'Indique qué altura debe tener el escenario (25 cm, 40 cm o «aún no lo sé»).',
+    'err.equipmentMax': '{name}: tenemos como máximo {max}. Indique un número entre 0 y {max}.',
     'ok.saved': '¡Su reserva se ha guardado correctamente! Tenga en cuenta que la reserva solo será definitiva una vez que usted haya confirmado el contrato. Le enviaremos un enlace al contrato por correo electrónico.'
   }
 };
@@ -569,6 +572,20 @@ function parseStageNotes(notes) {
     return { count: m[2] ? STAGE_UNCLEAR : +m[1], height: m[4] ? STAGE_UNCLEAR : +m[3], extra: m[5] || '' };
   }
   return { count: '', height: '', extra: text };
+}
+
+// Ausstattung: erlaubt sind ganze Zahlen von 0 bis zur Anzahl des Artikels in
+// Airtable ("Anzahl"); ohne Anzahl gibt es keine Obergrenze.
+function isCountAllowed(count, quantity) {
+  if (count === '' || count == null) {
+    return true;
+  }
+  var n = Number(count);
+  if (!Number.isInteger(n) || n < 0) {
+    return false;
+  }
+  var max = Number(quantity);
+  return !(max > 0) || n <= max;
 }
 
 var LANGUAGES = [
@@ -902,6 +919,18 @@ Vue.component('booking-form', {
           success: false,
           key: 'err.slotMaxEnd',
           params: { n: maxEndExceededTimeSlotIndex + 1 }
+        };
+        return;
+      }
+      // Höchstanzahl je Ausstattung = Feld "Anzahl" des Artikels in Airtable
+      // (z. B. Stehtische: 6). Das max am Eingabefeld allein prüft der Browser
+      // nicht, weil der Knopf kein echtes Formular abschickt.
+      const tooMany = this.booking.equipment.find(eq => !isCountAllowed(eq.count, eq.quantity));
+      if (tooMany) {
+        this.submitResult = {
+          success: false,
+          key: 'err.equipmentMax',
+          params: { name: this.tEquip(tooMany, 'name'), max: tooMany.quantity }
         };
         return;
       }
