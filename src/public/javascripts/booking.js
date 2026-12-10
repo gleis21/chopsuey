@@ -227,7 +227,7 @@ var I18N = {
     'common.no': 'No',
     'common.notes': 'Notes',
     'common.submit': 'Submit',
-    'common.agb': 'Our <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">General Terms and Conditions</a> apply (available in German only).',
+    'common.agb': 'Our <a href="https://drive.google.com/file/d/1HKRI3HtpthvN5UOQNi2V1Td9VFJqvP5h/view" target="_blank" rel="noopener">General Terms and Conditions</a> apply (English translation; the <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">German version</a> prevails).',
 
     'err.notEditable': 'This booking can no longer be edited.',
     'err.unexpected': 'Oops… that should never have happened.',
@@ -355,7 +355,7 @@ var I18N = {
     'common.no': 'No',
     'common.notes': 'Observaciones',
     'common.submit': 'Enviar',
-    'common.agb': 'Se aplican nuestras <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">Condiciones Generales</a> (solo disponibles en alemán).',
+    'common.agb': 'Se aplican nuestras <a href="https://drive.google.com/file/d/1HKRI3HtpthvN5UOQNi2V1Td9VFJqvP5h/view" target="_blank" rel="noopener">Condiciones Generales</a> (traducción al inglés; prevalece la <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">versión alemana</a>).',
 
     'err.notEditable': 'Esta reserva ya no se puede modificar.',
     'err.unexpected': 'Vaya… esto no debería haber pasado.',
