@@ -99,6 +99,7 @@ var I18N = {
     'common.no': 'Nein',
     'common.notes': 'Anmerkungen',
     'common.submit': 'Absenden',
+    'common.agb': 'Es gelten unsere <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">Allgemeinen Geschäftsbedingungen (AGB)</a>.',
 
     'err.notEditable': 'Das Bearbeiten der Buchung ist nicht mehr möglich.',
     'err.unexpected': 'Ups... das hätte nie passieren sollen.',
@@ -226,6 +227,7 @@ var I18N = {
     'common.no': 'No',
     'common.notes': 'Notes',
     'common.submit': 'Submit',
+    'common.agb': 'Our <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">General Terms and Conditions</a> apply (available in German only).',
 
     'err.notEditable': 'This booking can no longer be edited.',
     'err.unexpected': 'Oops… that should never have happened.',
@@ -353,6 +355,7 @@ var I18N = {
     'common.no': 'No',
     'common.notes': 'Observaciones',
     'common.submit': 'Enviar',
+    'common.agb': 'Se aplican nuestras <a href="https://drive.google.com/file/d/1DH3aUoRvIDTaMAWwiHTx_GhUPequfjSW/view" target="_blank" rel="noopener">Condiciones Generales</a> (solo disponibles en alemán).',
 
     'err.notEditable': 'Esta reserva ya no se puede modificar.',
     'err.unexpected': 'Vaya… esto no debería haber pasado.',
